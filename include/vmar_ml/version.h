@@ -1,0 +1,9 @@
+#ifndef VMAR_ML_VERSION_H
+#define VMAR_ML_VERSION_H
+
+#define VMAR_ML_API_VERSION_MAJOR 0
+#define VMAR_ML_API_VERSION_MINOR 1
+#define VMAR_ML_API_VERSION_PATCH 0
+#define VMAR_ML_API_VERSION ((0u << 24) | (1u << 16) | 0u)
+
+#endif

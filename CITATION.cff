@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this research software and its accompanying scientific source when used."
+title: "vMAR.ML: Observational and Evaluative C23 Kernel for DSNeuralRNAS"
+type: software
+license: MIT
+authors:
+  - family-names: "More Valencia"
+    given-names: "Rubén Alexander"
+abstract: >-
+  Experimental research software for confirmed learning trajectories,
+  observational metrics, descriptive dynamic regimes, heterogeneous learned
+  bases and strict paired retrospective evaluation. The core is implemented
+  in C23 and independently checked against historical R code. It does not
+  implement causal policy selection or interventive meta-control.
+# Development draft: MIT applies to the authored repository source. No
+# release date, DOI, release tag or public URL is claimed here.

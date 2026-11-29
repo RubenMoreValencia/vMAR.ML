@@ -1,0 +1,14 @@
+build/
+build-cmake/
+build-vmar-ml/
+evidencia/
+.DS_Store
+.venv*/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+python/dist/
+*.o
+*.a
+*.dylib
+*.so
