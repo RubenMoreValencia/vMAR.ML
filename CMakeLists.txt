@@ -6,7 +6,8 @@ include(CTest)
 
 set(VMAR_ML_SOURCES src/status.c src/trace.c src/metrics.c
                     src/regimes.c src/frontier.c src/base.c
-                    src/evaluation.c src/ffi.c)
+                    src/evaluation.c src/ffi.c src/meta_control.c
+                    src/meta_execution.c)
 option(VMAR_ML_BUILD_SHARED "Build experimental F4.1 shared C23 ABI" ON)
 
 add_library(vmar_ml STATIC ${VMAR_ML_SOURCES})
@@ -37,16 +38,26 @@ if(VMAR_ML_BUILD_SHARED)
 endif()
 
 if(BUILD_TESTING)
-    foreach(case IN ITEMS trace metrics regimes base evaluation ffi)
+    foreach(case IN ITEMS trace metrics regimes base evaluation ffi meta_control meta_execution)
         add_executable(test_${case} tests/test_${case}.c)
         target_link_libraries(test_${case} PRIVATE vmar_ml)
         add_test(NAME test_${case} COMMAND test_${case})
     endforeach()
+    add_executable(emit_meta_control tests/emit_meta_control.c)
+    target_link_libraries(emit_meta_control PRIVATE vmar_ml)
+    add_executable(example_meta_control examples/c/03_meta_control.c)
+    target_link_libraries(example_meta_control PRIVATE vmar_ml)
     if(VMAR_ML_BUILD_SHARED)
         # Dedicated smoke verifies the actual shared binary and loader.
         add_executable(test_ffi_shared tests/test_ffi.c)
         target_link_libraries(test_ffi_shared PRIVATE vmar_ml_shared)
         add_test(NAME test_ffi_shared COMMAND test_ffi_shared)
+        add_executable(test_meta_control_shared tests/test_meta_control.c)
+        target_link_libraries(test_meta_control_shared PRIVATE vmar_ml_shared)
+        add_test(NAME test_meta_control_shared COMMAND test_meta_control_shared)
+        add_executable(test_meta_execution_shared tests/test_meta_execution.c)
+        target_link_libraries(test_meta_execution_shared PRIVATE vmar_ml_shared)
+        add_test(NAME test_meta_execution_shared COMMAND test_meta_execution_shared)
     endif()
 endif()
 

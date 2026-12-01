@@ -1,6 +1,17 @@
 # Publication readiness — vMAR.ML scientific API
 
-**Current state:** DESIGN CHECKLIST, **not release authorization**.
+**Current state:** public MIT **source repository** with an audited
+ML-MC-F1–F5 extension. This remains a checklist for **stable binary/package
+distribution**, not a statement that source code cannot be published.
+
+**Meta-control F5 addendum:** see
+[the scientific synthesis](ML_META_CONTROL_SINTESIS_F1_F5.es.md) and
+[audited closure](ML_MC_F5_CIERRE_AUDITADO.md). The researcher reported
+AppleClang 17/17 integrated tests, 11/11 kernel tests, independent R–C23
+PASS and 31/31 SHA-256 verification. The historical R source remains
+separate. C23 `meta_control.h`/`meta_execution.h` are source-level APIs;
+there is not yet a matching Python intervention wrapper or a stable
+platform ABI. Do not treat the F5 bank as proof of universal policy ranking.
 The detailed 29 November 2026 gate report is
 `F4_PUBLICATION_AUDIT_2026-11-29.md`.
 F3 is accepted functionally as a native C23 observational/evaluative
@@ -14,8 +25,9 @@ remain pending. **MIT is now the explicitly authorized source license.**
 
 ## 1. Release identity and governance
 
-- [ ] Decide public repository/release organization and confirm naming for
-      `vMAR.ML`, Python distribution `vmar-ml` and R package `vMAR.ML`.
+- [x] Confirm public source repository name `RubenMoreValencia/vMAR.ML`
+      and Python development distribution name `vmar-ml`.
+- [ ] Approve any **stable release**/R package naming and distribution policy.
 - [x] Authorize software license: **MIT**, requested explicitly by Rubén;
       `LICENSE` and `python/LICENSE` carry the full notice. This does not
       license historical external R scripts or separately published books.
@@ -67,8 +79,10 @@ remain pending. **MIT is now the explicitly authorized source license.**
       `examples/c/01_evaluate_frozen.c` and `examples/c/02_ffi_smoke.c`.
 - [ ] FAQ/troubleshooting for wrong ABI, library not found, CPU mismatch,
       missing vs zero, double close, malformed metadata and non-comparability.
-- [ ] Explain limits plainly: not a neural training engine, not causal policy
-      evaluation, not a controller, not a drop-in historical R algorithm.
+- [ ] Explain limits plainly: not a self-contained neural training engine,
+      not a causal policy evaluator, and not a drop-in replacement for the
+      historical R optimization suite. It **does** now provide an optional
+      C23 meta-control policy and an actual motor intervention adapter.
 
 ## 4. Publication and post-release
 
@@ -81,8 +95,8 @@ remain pending. **MIT is now the explicitly authorized source license.**
 - [ ] State maintenance commitments, compatibility tiers and how to report
       scientific reproducibility problems.
 
-**Release blocking decisions for native package distribution:** exact
-public repository, supported platform matrix, runtime ABI stabilization,
+**Release blocking decisions for native package distribution:** supported
+platform matrix, runtime ABI stabilization,
 native-binary wheel/R package packaging and security/contact review.
 Source code can be owner-reviewed for GitHub under MIT now; do not claim
 that GitHub source upload equals PyPI or CRAN approval.

@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.21)
+project(VMAR_ML_MC_F5 VERSION 0.1.0 LANGUAGES C)
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+get_filename_component(VMAR_ML_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+get_filename_component(VMAR_MLP_ROOT "${VMAR_ML_ROOT}/../vMAR.MLP" ABSOLUTE)
+get_filename_component(VMAR_RL_ROOT "${VMAR_ML_ROOT}/../vMAR.MLP.RL" ABSOLUTE)
+if(NOT EXISTS "${VMAR_MLP_ROOT}/CMakeLists.txt")
+  message(FATAL_ERROR "ML-MC-F5 requires sibling vMAR.MLP")
+endif()
+if(NOT EXISTS "${VMAR_RL_ROOT}/C23/CMakeLists.txt")
+  message(FATAL_ERROR "ML-MC-F5 requires sibling vMAR.MLP.RL/C23")
+endif()
+set(VMAR_BUILD_TESTS OFF CACHE BOOL "No duplicate vMAR tests" FORCE)
+set(VMAR_BUILD_EXPERIMENTAL_CURVATURE OFF CACHE BOOL "Not used" FORCE)
+set(VMAR_MLP_RL_MLP_SOURCE_DIR "${VMAR_MLP_ROOT}" CACHE PATH
+    "Use the live sibling vMAR.MLP C23 engine" FORCE)
+set(VMAR_MLP_RL_BUILD_SHARED OFF CACHE BOOL "F5 links static C23" FORCE)
+add_subdirectory("${VMAR_RL_ROOT}/C23" "${CMAKE_BINARY_DIR}/native-rl")
+add_subdirectory("${VMAR_ML_ROOT}" "${CMAKE_BINARY_DIR}/native-ml")
+add_executable(mc_f5_runner mc_f5_runner.c)
+target_link_libraries(mc_f5_runner PRIVATE vmar_mlp_rl vmar_ml)
+target_compile_features(mc_f5_runner PRIVATE c_std_23)
+if(CMAKE_C_COMPILER_ID MATCHES "Clang|GNU")
+  target_compile_options(mc_f5_runner PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+enable_testing()
+add_test(NAME mc_f5_dynamic_contexts_real_application
+  COMMAND mc_f5_runner
+    "${VMAR_ML_ROOT}/ML_MC_F5/cases/02_semillas_pareadas.csv"
+    "${VMAR_ML_ROOT}/ML_MC_F5/cases/01_protocolos_dinamicos.csv"
+    "${CMAKE_BINARY_DIR}")

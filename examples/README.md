@@ -1,6 +1,6 @@
 # Reproducible examples — vMAR.ML
 
-This directory contains two **real C23 consumer examples**, two executable
+This directory contains three **real C23 consumer examples**, two executable
 F4.2 Python `ctypes` quickstarts and a controlled map for future R/Colab
 examples. It is deliberately impossible to
 confuse a planned consumer interface with a published binding.
@@ -52,6 +52,28 @@ copy and handle release. This example links the static archive for ease of
 first execution; the dedicated `test_ffi_shared` CTest target actually
 links the shared library. The ABI is experimental and **single-threaded**.
 Mac CLion, RStudio and SHA validation: `docs/F4_1_VALIDATION.md`.
+
+### ML-MC-F2–F5: historical C23 policy and real motor applications
+
+```sh
+make build/example_meta_control
+./build/example_meta_control
+```
+
+The `03_meta_control.c` example diagnoses an observed event and computes
+the proposed historical rate while **explicitly reporting that no engine
+application occurs in this small demonstration**. To see genuine native
+intervention, fixed-vs-adaptive paired traces and cross-context evaluation,
+run the full [F5 experimental consumer](../ML_MC_F5/README.md):
+
+```sh
+bash ML_MC_F5/scripts/run_clion_MC_F5.sh
+```
+
+Unlike the stand-alone demo, this invokes the two externally linked real
+engines `vMAR.MLP` and `vMAR.MLP.RL`, and generates auditable receipts
+and independent R–C23 evidence. The new **C23 intervention API** is not yet
+exposed by the Python F4.2 bindings.
 
 ## 2. Python F4.2 — EXECUTABLE WITH A MATCHING NATIVE LIBRARY
 

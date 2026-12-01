@@ -1,0 +1,6 @@
+id_meta,loss_final,reduccion_rel,grad_final,prop_eta_min,prop_eta_baja,rango_eta,mejora_vs_base,baseline_loss_final
+ARM_A,0.8,0.6,0.4,0.1,0.2,0.01,0.2,1
+ARM_B,0.65,0.48,0.2,0.45,0.55,0.03,0.35,1
+ARM_C,0.95,0.8,0.55,0.05,0.12,0.04,0.05000000000000004,1
+ARM_D,1.1,0.2,0.8,0.7,0.78,0.08,-0.1000000000000001,1
+ARM_E,0.75,0.65,0.3,0.15,0.14,0.02,0.25,1

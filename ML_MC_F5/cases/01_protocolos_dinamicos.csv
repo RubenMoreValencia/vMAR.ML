@@ -1,0 +1,4 @@
+protocol,description,period,amplitude,change_at
+regular,stationary_objective,0,0,0
+periodic,exogenous_alternating_targets,3,0.35,0
+switch,exogenous_single_target_shift,0,0.70,13

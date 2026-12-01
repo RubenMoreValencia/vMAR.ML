@@ -5,53 +5,62 @@
 **Release scope:** source code for C23 + experimental Python consumer; no
 prebuilt native package, R `.Call` consumer or stable cross-platform ABI yet.
 
-`vMAR.ML` is an independent C23 library for observing and evaluating the
-dynamics of learning. The **F3 M01–M05 functional scope is closed** on the
-researcher's reported macOS/RStudio evidence. This source implements
-M01 (confirmed trajectories and proposal summaries), M02 (pure metrics),
-M03 (descriptive regimes and dynamic frontiers), M04 (an observational
-learned-base registry of heterogeneous variables), and M05 (strict paired
-retrospective comparisons of frozen observed runs).
-It is not an implementation of the complete F2 specification.
+`vMAR.ML` is a C23 research library that **observes, evaluates and can
+intervene in** learning dynamics through explicitly separated contracts.
+The original **M01–M05** kernel remains observational/evaluative; the **ML-MC-F1–F5**
+extension formalizes the historical R controller, applies it to real native
+engines through adapters, and audits its consequences. The MIT-licensed
+source includes tests, reproducible scientific banks, English/Spanish
+guidance, C examples and experimental Python bindings for M01–M05.
 
-## Status and scientific boundary
+## Current status — F1–F5 synthesis
 
-- **Implemented:** confirmed-state ingestion, distinct proposal summaries,
-  dimension and order guards, availability masks, optional parameter snapshots,
-  immutable sealed traces, Euclidean norms, derived indicators, the historical
-  `legacy_r_0_1_0` sequential regime classifier, frontier priority rules,
-  M04 deep-owned, identity-checked heterogeneous trace registration, and
-  M05 metadata-first comparability audit with descriptive loss differences.
-- **Not yet implemented:** the R `.Call` consumer, platform-distributed
-  Python wheels, an actual `vMAR.MLP` adapter, cross-variable
-  alignment/coupling, and any meta-control intervention.
-- **F4.1 development implementation:** an optional shared library and a
-  fixed-width, version-queried FFI over M01–M05 are now in source; Linux/GCC
-  C tests passed locally. The researcher subsequently confirmed on macOS
-  CTest 7/7, Make 6/6, shared dylib symbol exports and staged installation,
-  independent R–C23 M05 PASS exit 0, and SHA manifest count 8. Actual digest
-  values were not independently retrieved here. The ABI is not stable.
-- **F4.2 Python development:** `python/` provides a real `ctypes` consumer
-  of C23 M01–M05. Seven live-library tests and two examples pass in
-  Linux/Python 3.12. The researcher has confirmed AppleClang CTest 7/7,
-  Make 6/6, Python 3.13.0 `unittest` 7/7, `pytest` 7/7, both examples and
-  independent M05 R–C23 oracle PASS on macOS/RStudio. The F4.2 SHA manifest
-  still needs to be generated on the researcher's Mac. No PyPI release.
-- **Independent R oracles:** each driver loads the original historical R
-  modules from an independent checkout and compares their outputs to C23 CSV
-  emissions. Neither R driver calls the C23 library. M01/M02 parity was
-  confirmed by the researcher on AppleClang/macOS and RStudio for its bounded
-  three-row fixture. M03 also passed the 14-row independent historical-R gate
-  and AppleClang/CTest 3/3 on the researcher's Mac. M04 structural parity
-  and AppleClang/CTest 4/4 were subsequently reported PASS by the researcher.
-  M05 subsequently passed AppleClang/CTest 5/5, strict Make 5/5 and the
-  independent R–C23 seven-case oracle (exit code 0). The researcher
-  generated four SHA records; the digest values were not independently
-  retrieved here.
-- **Source publication:** this directory includes MIT licensing, English
-  and Spanish READMEs, citation metadata, tests, examples and an optional
-  GitHub Actions workflow. The researcher will upload it; no remote
-  repository or release was created or modified here.
+| Component | Scope and demonstrated status |
+| --- | --- |
+| **M01–M05 (F3)** | Confirmed-state traces, descriptive metrics/energy, regimes and frontiers, heterogeneous learned-base registry, and strict retrospective paired evaluation; historical independent R–C23 gates PASS. |
+| **F4 shared library/FFI/Python** | Shared C23 library and version-queried FFI; Python `ctypes` for M01–M05, seven native-library tests and executable examples, previously validated on macOS. |
+| **ML-MC-F1–F2** | Historical R correspondence and frozen bank, native pure C23 meta-control decision rules; R source 110 checks and R–C23 104 checks PASS. |
+| **ML-MC-F3–F4** | Real native application via adapters to supervised MLP and frozen-target Bellman RL; R–C23 motor parity and SHA evidence reported PASS. |
+| **ML-MC-F5** | One frozen integrated study (2 engines × 3 contexts × 2 policies × 3 seeds), 36 runs and 18 pairs; macOS CTest 17/17 + kernel 11/11; independent R–C23 PASS; SHA-256 31/31 OK. |
+
+**Scientific finding (bounded):** the fixed η = 0.03 policy achieved lower
+final loss and lower loss against a constant reference objective than the
+original reactive-recursive controller in all 18 F5 pairs. F5 also isolates
+**external objective changes** from losses caused by each actual native
+update, making regime/frontier labels interpretable in context. These
+results are not a universal fixed-rate advantage or a causal claim.
+
+Read the complete [scientific and technical synthesis](docs/ML_META_CONTROL_SYNTHESIS_F1_F5.md),
+the [Spanish analysis](docs/ML_META_CONTROL_SINTESIS_F1_F5.es.md), and the
+[audited F5 closure](docs/ML_MC_F5_CIERRE_AUDITADO.md).
+
+### Reproduce the integrated meta-control study
+
+Keep `vMAR`, `vMAR.MLP`, `vMAR.MLP.RL` and `vMAR.ML` as sibling projects;
+the native kernel itself does **not** depend on those siblings for standalone builds:
+
+```bash
+bash ML_MC_F5/scripts/run_clion_MC_F5.sh
+```
+
+Then in RStudio, with the original `ML.DSNeuralRNAS/R` scripts in their
+separate folder:
+
+```r
+source("ML_MC_F5/reference/run_in_RStudio_MC_F5.R", encoding = "UTF-8")
+```
+
+After `PASS`, generate and verify the 31-entry manifest as documented in
+[ML_MC_F5/README.md](ML_MC_F5/README.md).
+
+**API boundary:** `meta_control.h` and `meta_execution.h` are public C23
+extension headers; the existing Python `ctypes` wrapper currently exposes
+**M01–M05 only**, not these new intervention calls. No stable cross-platform
+binary ABI, PyPI package, compiled R `.Call` binding or production RL policy
+deployment is promised. F5 results never compare absolute MSE values
+between different engines.
+
+## Original M01–M05 technical reference (F3/F4)
 
 The mathematical and architectural basis is the approved F2 specification
 (28 November 2026) and the F1 correspondence matrix of 158 R functions.
@@ -298,8 +307,9 @@ also includes an initial point and one record per proposal, including a
 possible final rejected proposal. These fields must never be inserted together
 as if they described one simultaneous state. To obtain a post-step gradient,
 recompute it using `vmar_mlp_loss_gradient` on committed parameters or mark the
-channel unavailable. The adapter is a later F3 dependency and has not been
-implemented in this snapshot.
+channel unavailable. The **ML-MC-F3–F5 consumers now implement and test**
+this native post-update remeasurement. This warning remains relevant when
+developing any additional consumer or engine adapter.
 
 Time domains remain distinct: observed physical time, learning-integration
 time, confirmed-state index `k`, and optional meta-decision tick `m`. Neither

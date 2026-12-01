@@ -16,10 +16,19 @@ silently introduce incompatible licenses or unverified third-party data.
 - The historical R modules live in an independent repository. Do not copy
   them into this source tree or modify historical oracle expectations to
   conceal a C23 regression.
+- The optional meta-control layer lives in `meta_control.h` and
+  `meta_execution.h`; its genuine interventions are exercised by the
+  separately linked consumers in `ML_MC_F3/`, `ML_MC_F4/` and `ML_MC_F5/`.
+  Never present a proposed η as an applied engine update without a receipt.
+- When objectives change between updates, distinguish `external_loss_jump`
+  from `update_loss_delta` and record the fixed-objective `nominal_probe`.
+  Retrospective M03 labels must not be silently fed to the intervention
+  policy as if they were available online.
 
 ## Before proposing a change
 
-1. Explain the contract affected (M01–M05, ABI, ownership or documentation).
+1. Explain the contract affected (M01–M05, meta-control, ABI, ownership
+   or documentation).
 2. Add C23 tests and relevant Python integration cases for the changed API.
 3. Run `make check`, CMake/CTest and native shared-library loading.
 4. Run Python 3.10+ integration tests with a matching native library.
@@ -28,6 +37,9 @@ silently introduce incompatible licenses or unverified third-party data.
    its separate directory.
 6. Record source revision, tool versions, output, exit codes and SHA-256
    without committing local build products or private personal paths.
+7. For meta-control changes, additionally execute the appropriate frozen
+   `ML_MC_F*` CLion consumer and independent RStudio oracle; never tune
+   historical seeds, rates, thresholds or contexts after observing results.
 
 ## Development builds
 

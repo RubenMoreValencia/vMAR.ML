@@ -1,8 +1,32 @@
 # Changelog — vMAR.ML (research development)
 
-No version tag, GitHub release, PyPI or CRAN package has been published
-through this development snapshot. Entries below describe development
-milestones, not advertised stable releases.
+These entries document verified research milestones and source integration,
+not a stable binary-ABI or PyPI/CRAN release. The public MIT source repository
+is `RubenMoreValencia/vMAR.ML`.
+
+## Unreleased — ML-MC-F1–F5 scientific synthesis and source integration
+
+- Added the original-R **F1** meta-control correspondence matrix, mathematical
+  banks, R source oracle and audit protocol (110 independent R checks PASS).
+- Added the **F2** C23 policy/decision layer (`meta_control.h/.c`) and its
+  frozen R–C23 source oracle (104 checks PASS).
+- Added the **F3** effective native intervention adapter
+  (`meta_execution.h/.c`), real MLP supervised consumer, receipt contracts,
+  sealed traces and within-engine comparisons.
+- Added the **F4** two-engine integration with `vMAR.MLP.RL` frozen Bellman
+  objectives, preserving M01/M02/M05 measurement and historical decisions.
+- Added the **F5** predeclared 2-engine × 3-context × 2-policy × 3-seed bank,
+  retrospective M03 annotations, external-vs-update loss decomposition and
+  immutable nominal reference probe.
+- Reported F5 AppleClang integrated CTest **17/17 PASS**, kernel **11/11 PASS**,
+  independent R–C23 oracle PASS (900 states, 864 receipts, 864 M02/M03 rows,
+  18 matched pairs) and **31/31 SHA-256 OK**, as supplied by the researcher.
+- Documented the result of lower fixed-rate final and nominal loss in all
+  18 F5 pairs **without** retrospective tuning or a general superiority claim.
+- Added bilingual integrated scientific synthesis and an audited closure
+  transcript while preserving the previous F3/F4 release metadata.
+- The new intervention contracts are currently native **C23 APIs**; the
+  existing Python FFI wrapper still covers M01–M05 only.
 
 ## Unreleased — MIT source publication preparation (29 November 2026)
 
@@ -15,7 +39,7 @@ milestones, not advertised stable releases.
   R-source and native/Python evidence, without importing R scripts.
 - Recorded researcher-confirmed macOS Python 3.13 `unittest` 7/7,
   `pytest` 7/7, two example runs and independent R–C23 M05 PASS.
-- Public GitHub upload remains under the researcher's own control.
+- The MIT source repository was subsequently created publicly by its owner.
 
 ## Unreleased — F4.2 source preparation (29 November 2026)
 
@@ -43,4 +67,5 @@ milestones, not advertised stable releases.
   and frontiers, M04 heterogeneous learned-base registry and M05 strict
   paired retrospective description.
 - Researcher reported independent R–C23 parity for the frozen F3 fixtures.
-- Interventive meta-control intentionally remains outside the kernel.
+- Interventive meta-control was intentionally excluded from this **original
+  F3 scope** and was later implemented as a distinct F2–F5 extension.

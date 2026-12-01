@@ -8,7 +8,50 @@ sin paquete R `.Call`, ruedas binarias públicas ni ABI estable.
 Biblioteca científica C23 para observar y evaluar el aprendizaje como proceso
 dinámico, dentro del ecosistema DSNeuralRNAS.
 
-## Alcance cerrado de F3 y desarrollo F4.1–F4.2
+## Estado actual: ML-MC-F1–F5 integrado y auditado
+
+`vMAR.ML` incorpora, además del núcleo observacional y evaluativo **M01–M05**,
+una extensión **C23 de meta-control** que distingue clasificación, decisión,
+intervención efectiva y evaluación. La política original de
+`ML.DSNeuralRNAS` en R conserva su identidad y sirve de **oráculo independiente**.
+Los adaptadores experimentales aplican tasas reales a dos motores C23 del
+ecosistema sin convertirlos en dependencias obligatorias de la biblioteca.
+
+| Etapa | Evidencia comunicada |
+| --- | --- |
+| **ML-MC-F1–F2** | 110 comprobaciones R originales y 104 verificaciones R–C23 de reglas de decisión: PASS |
+| **ML-MC-F3** | Aplicación auténtica a `vMAR.MLP`, recibos, comparación pareada y oráculo independiente: PASS |
+| **ML-MC-F4** | Mismo meta-control sobre `vMAR.MLP` y `vMAR.MLP.RL`, seis pares: PASS |
+| **ML-MC-F5** | Descenso regular, perturbaciones periódicas y cambio de objetivo: **17/17 CTest** del consumidor, **11/11 CTest** del núcleo, oráculo independiente **R–C23 PASS** y **31/31 SHA-256 OK** |
+
+El banco congelado F5 consta de **36 trayectorias**, **900 estados M01**,
+**864 recibos de aplicación**, **864 métricas M02/M03** y **18 pares M05**.
+En sus **18 pares**, la tasa fija η = 0,03 obtuvo menor pérdida final y
+menor pérdida en una referencia nominal fija que la política histórica
+reactiva-recursiva. Esta observación identifica una **limitación contextual**
+de la política ensayada, no una jerarquía universal de métodos.
+
+Documentos científicos y de trazabilidad:
+
+- [Síntesis científica y técnica F1–F5](docs/ML_META_CONTROL_SINTESIS_F1_F5.es.md).
+- [Síntesis técnica en inglés](docs/ML_META_CONTROL_SYNTHESIS_F1_F5.md).
+- [Acta de cierre auditado de ML-MC-F5](docs/ML_MC_F5_CIERRE_AUDITADO.md).
+- [Protocolo reproducible de F5](ML_MC_F5/README.es.md).
+
+Con `vMAR`, `vMAR.MLP`, `vMAR.MLP.RL` y `vMAR.ML` como carpetas hermanas,
+la secuencia habitual comienza en la terminal de CLion:
+
+```bash
+bash ML_MC_F5/scripts/run_clion_MC_F5.sh
+```
+
+Después se ejecuta en RStudio `source("ML_MC_F5/reference/run_in_RStudio_MC_F5.R")`
+y se verifican las 31 huellas como indica el protocolo. El código Python
+`ctypes` existente continúa cubriendo **M01–M05**; la exposición de los
+nuevos contratos interventivos a Python/R sigue siendo una funcionalidad
+separada por formalizar, sin afectar el cierre C23.
+
+## Referencia histórica: núcleo F3 y desarrollo F4.1–F4.2
 
 Este paquete incorpora el núcleo observacional/evaluativo M01–M05,
 verificado progresivamente mediante F3.1–F3.4:
@@ -29,10 +72,12 @@ verificado progresivamente mediante F3.1–F3.4:
 - **R independiente:** oráculos distintos para M02, M03 y M04, con fuentes R
   históricas originales y comparación contra CSV emitidos en C23.
 
-Acoplamientos entre variables y adaptadores de `vMAR.MLP` todavía están
-**pendientes**. No existe en este
-incremento ningún control interventivo. La biblioteca `vMAR.MLP.RL` continúa
-siendo opcional.
+Los acoplamientos generales entre variables siguen fuera del núcleo. En el
+alcance **original de F3** no existía control interventivo; las fases
+**ML-MC-F2–F5** incorporaron posteriormente las decisiones, su aplicación
+real y el contraste intermotor. Los motores `vMAR.MLP` y `vMAR.MLP.RL`
+continúan siendo dependencias **opcionales de los consumidores**, no del
+núcleo autónomo de `vMAR.ML`.
 
 ## Compilación
 
@@ -127,8 +172,9 @@ mezclaremos mediciones de tiempos diferentes en un único registro.
 Las guías y evidencias están en `docs/F3_1_VALIDATION.md`,
 `docs/F3_2_VALIDATION.md`, `docs/F3_3_VALIDATION.md` y
 `docs/F3_4_VALIDATION.md`. Las pruebas R no se
-declararán aprobadas si no se ejecutan. Este paquete no se ha publicado en
-GitHub.
+declararán aprobadas si no se ejecutan. Este apartado reproduce el protocolo
+histórico de F3; la publicación actual se realiza en el repositorio
+`RubenMoreValencia/vMAR.ML`.
 
 ### F3.4 — Evaluación retrospectiva M05 y oráculo independiente
 
@@ -228,20 +274,18 @@ su carpeta independiente de `Desktop/SYJ/`.
 
 ### Revisión de la publicación
 
-`docs/F4_PUBLICATION_AUDIT_2026-11-29.md` registra decisiones pendientes:
-nombre y visibilidad exactos del repositorio, citación, compatibilidad
-binaria y paquetes instalables por plataforma. La licencia **MIT ya fue
-aprobada e incorporada** a la carpeta completa.
-No se verificó un repositorio público denominado
-`RubenMoreValencia/vMAR.ML` (404; también podría ser privado).
-El investigador realizará la carga en GitHub siguiendo
-`docs/GITHUB_UPLOAD_GUIDE.md`; no se ha publicado en GitHub, PyPI ni CRAN.
+`docs/F4_PUBLICATION_AUDIT_2026-11-29.md` es el registro histórico de la
+preparación F4. El repositorio público
+`https://github.com/RubenMoreValencia/vMAR.ML` ya existe y conserva la
+licencia **MIT**, guías y fuentes. La integración F1–F5 es una actualización
+de **código fuente**; no significa que existan paquetes nativos universales
+en PyPI o CRAN.
 
 Antes de publicar se deberá completar
 `docs/PUBLICATION_READINESS.md`: versionado y compatibilidad ABI,
 documentación de API, referencias científicas, paquetes Python/R, pruebas
-de instalación y evidencias reproducibles. **No se ha publicado una nueva
-versión en GitHub, PyPI ni CRAN.**
+de instalación y evidencias reproducibles. **No se han publicado nuevos
+paquetes binarios universales ni una distribución PyPI/CRAN.**
 
 La secuencia de revisión y comprobación de **F4.0** —Terminal CLion, cinco
 pruebas C23, ejemplo de uso, RStudio con el módulo histórico en su carpeta

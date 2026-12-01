@@ -1,0 +1,7 @@
+case_id,call_id,expected
+INV_01,invalid_policy,error
+INV_02,eta_base_zero,error
+INV_03,eta_limits_inverted,error
+INV_04,eta_current_negative,error
+INV_05,grid_bad_mode,error
+INV_06,opt_max_configs_zero,error

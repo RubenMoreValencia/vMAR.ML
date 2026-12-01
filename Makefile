@@ -6,9 +6,9 @@ LDFLAGS ?=
 LDLIBS ?= -lm
 
 BUILD := build
-OBJS := $(BUILD)/status.o $(BUILD)/trace.o $(BUILD)/metrics.o $(BUILD)/regimes.o $(BUILD)/frontier.o $(BUILD)/base.o $(BUILD)/evaluation.o $(BUILD)/ffi.o
+OBJS := $(BUILD)/status.o $(BUILD)/trace.o $(BUILD)/metrics.o $(BUILD)/regimes.o $(BUILD)/frontier.o $(BUILD)/base.o $(BUILD)/evaluation.o $(BUILD)/ffi.o $(BUILD)/meta_control.o $(BUILD)/meta_execution.o
 LIB := $(BUILD)/libvmar_ml.a
-TESTS := $(BUILD)/test_trace $(BUILD)/test_metrics $(BUILD)/test_regimes $(BUILD)/test_base $(BUILD)/test_evaluation $(BUILD)/test_ffi
+TESTS := $(BUILD)/test_trace $(BUILD)/test_metrics $(BUILD)/test_regimes $(BUILD)/test_base $(BUILD)/test_evaluation $(BUILD)/test_ffi $(BUILD)/test_meta_control $(BUILD)/test_meta_execution
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
@@ -50,10 +50,16 @@ $(BUILD)/evaluation.o: src/evaluation.c include/vmar_ml/evaluation.h include/vma
 $(BUILD)/ffi.o: src/ffi.c include/vmar_ml/ffi.h include/vmar_ml/base.h include/vmar_ml/evaluation.h | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-$(SHARED_LIB): $(LIB) src/ffi.c include/vmar_ml/ffi.h
+$(BUILD)/meta_control.o: src/meta_control.c include/vmar_ml/meta_control.h | $(BUILD)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/meta_execution.o: src/meta_execution.c include/vmar_ml/meta_execution.h | $(BUILD)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(SHARED_LIB): $(LIB) src/ffi.c include/vmar_ml/ffi.h src/meta_control.c include/vmar_ml/meta_control.h src/meta_execution.c include/vmar_ml/meta_execution.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) -fPIC $(SHARED_LINK) \
 	  src/status.c src/trace.c src/metrics.c src/regimes.c \
-	  src/frontier.c src/base.c src/evaluation.c src/ffi.c \
+	  src/frontier.c src/base.c src/evaluation.c src/ffi.c src/meta_control.c src/meta_execution.c \
 	  $(LDFLAGS) $(LDLIBS) -o $@
 
 .PHONY: shared
@@ -83,11 +89,21 @@ $(BUILD)/emit_base: tests/emit_base.c tests/m04_fixture.h $(LIB)
 $(BUILD)/emit_evaluation: tests/emit_evaluation.c tests/m05_fixture.h $(LIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LIB) $(LDFLAGS) $(LDLIBS) -o $@
 
+$(BUILD)/emit_meta_control: tests/emit_meta_control.c $(LIB)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LIB) $(LDFLAGS) $(LDLIBS) -o $@
+
+.PHONY: emit-mc-f2
+emit-mc-f2: $(BUILD)/emit_meta_control
+	$(BUILD)/emit_meta_control ML_MC_F1/cases $(BUILD)
+
 # Runnable public C23 API example; no Python/R binding is implied.
 $(BUILD)/example_evaluate_frozen: examples/c/01_evaluate_frozen.c $(LIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LIB) $(LDFLAGS) $(LDLIBS) -o $@
 
 $(BUILD)/example_ffi_smoke: examples/c/02_ffi_smoke.c $(LIB)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LIB) $(LDFLAGS) $(LDLIBS) -o $@
+
+$(BUILD)/example_meta_control: examples/c/03_meta_control.c $(LIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LIB) $(LDFLAGS) $(LDLIBS) -o $@
 
 check: $(TESTS)
@@ -97,6 +113,8 @@ check: $(TESTS)
 	$(BUILD)/test_base
 	$(BUILD)/test_evaluation
 	$(BUILD)/test_ffi
+	$(BUILD)/test_meta_control
+	$(BUILD)/test_meta_execution
 
 # This target REQUIRES a separately available historical R module. It does
 # not run as part of `check`; an unavailable R oracle is never called PASS.
@@ -135,4 +153,4 @@ oracle-evaluation: $(BUILD)/emit_evaluation
 	Rscript reference/oracle_evaluation.R "$(R_EVALUATION_FILE)" $(BUILD)/evaluation_c.csv
 
 clean:
-	rm -f $(OBJS) $(LIB) $(TESTS) $(SHARED_LIB) $(BUILD)/emit_metrics $(BUILD)/emit_regimes $(BUILD)/emit_base $(BUILD)/emit_evaluation $(BUILD)/example_evaluate_frozen $(BUILD)/example_ffi_smoke $(BUILD)/metrics_c.csv $(BUILD)/regimes_c.csv $(BUILD)/base_c.csv $(BUILD)/evaluation_c.csv
+	rm -f $(OBJS) $(LIB) $(TESTS) $(SHARED_LIB) $(BUILD)/emit_metrics $(BUILD)/emit_regimes $(BUILD)/emit_base $(BUILD)/emit_evaluation $(BUILD)/emit_meta_control $(BUILD)/example_evaluate_frozen $(BUILD)/example_ffi_smoke $(BUILD)/example_meta_control $(BUILD)/metrics_c.csv $(BUILD)/regimes_c.csv $(BUILD)/base_c.csv $(BUILD)/evaluation_c.csv

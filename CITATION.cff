@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this research software and its accompanying scientific source when used."
-title: "vMAR.ML: Observational and Evaluative C23 Kernel for DSNeuralRNAS"
+title: "vMAR.ML: Observational, Evaluative and Meta-Control Research Library in C23 for DSNeuralRNAS"
 type: software
 license: MIT
 authors:
@@ -9,8 +9,13 @@ authors:
 abstract: >-
   Experimental research software for confirmed learning trajectories,
   observational metrics, descriptive dynamic regimes, heterogeneous learned
-  bases and strict paired retrospective evaluation. The core is implemented
-  in C23 and independently checked against historical R code. It does not
-  implement causal policy selection or interventive meta-control.
-# Development draft: MIT applies to the authored repository source. No
-# release date, DOI, release tag or public URL is claimed here.
+  bases and strict paired retrospective evaluation. An optional C23
+  meta-control extension reproduces historical R decision rules, applies
+  effective learning-rate updates via separately linked native engine
+  adapters, and audits the resulting trajectories under fixed and changing
+  mathematical contexts. The C23 source is independently checked against
+  historical R code; experimental results are descriptive, not claims of
+  causal policy superiority. The C FFI/Python wrapper currently covers
+  the original M01–M05 kernel, not the new intervention API.
+repository-code: "https://github.com/RubenMoreValencia/vMAR.ML"
+# No DOI, release tag or stable binary ABI is claimed here.

@@ -1,0 +1,11 @@
+case_id,loss_previous,loss_current,gradient_norm,parameter_velocity,delta_tolerance,high_gradient_tolerance,low_gradient_tolerance,low_velocity_tolerance,expected_event,expected_regime,expected_severity
+FRO_01,,1,0.7,0,0.0001,0.5,0.01,0.0001,inicio_no_diagnosticable,inicio_no_diagnosticable,baja
+FRO_02,1,0.99,0.7,0.02,0.0001,0.5,0.01,0.0001,frontera_gradiente_alto,descenso_dirigido,alta
+FRO_03,1,1.00005,0.2,0.02,0.0001,0.5,0.01,0.0001,frontera_meseta_presion,meseta_con_presion,media
+FRO_04,1,1.01,0.2,0.02,0.0001,0.5,0.01,0.0001,frontera_retroceso,retroceso_local,alta
+FRO_05,1,1.00001,0.004,2e-05,0.0001,0.5,0.01,0.0001,frontera_estabilizacion_parametrica,estabilizacion_parametrica,media
+FRO_06,1,0.98,0.2,0.02,0.0001,0.5,0.01,0.0001,sin_frontera,descenso_dirigido,baja
+FRO_07,1,1.02,0.7,0.02,0.0001,0.5,0.01,0.0001,frontera_retroceso,retroceso_local,alta
+FRO_08,1,1.00005,0.6,0.02,0.0001,0.5,0.01,0.0001,frontera_meseta_presion,meseta_con_presion,media
+FRO_09,1,1.00005,0.005,0.001,0.0001,0.5,0.01,0.0001,sin_frontera,descenso_dirigido,baja
+FRO_10,1,1.00005,0.005,5e-05,0.0001,0.5,0.01,0.0001,frontera_estabilizacion_parametrica,estabilizacion_parametrica,media
