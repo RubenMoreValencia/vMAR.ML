@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ctypes as C
 import os
+import re
 from functools import lru_cache
 from pathlib import Path
 from threading import RLock
@@ -271,7 +272,12 @@ def get_native(library_path: str | os.PathLike | None = None) -> Native:
         raise LibraryNotFoundError(-1,
             "set VMAR_ML_LIBRARY_PATH to an absolute .so/.dylib or pass library_path")
     path = Path(value).expanduser().resolve(strict=False)
-    if not path.is_file() or path.suffix not in (".dylib", ".so", ".dll"):
+    # CMake VERSION/SOVERSION resolves lib.so to lib.so.<numeric version>.
+    # Preserve explicit path and ABI verification, including the resolved file.
+    valid_suffix = path.suffix in (".dylib", ".so", ".dll") or bool(
+        re.fullmatch(r".+\.so(?:\.[0-9]+)+", path.name)
+    )
+    if not path.is_file() or not valid_suffix:
         raise LibraryNotFoundError(-1, f"native library file not found: {path}")
     return _cached_native(str(path))
 

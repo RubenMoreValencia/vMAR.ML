@@ -1,5 +1,7 @@
 # vMAR.ML
 
+**Image interoperability — 0.1.0.** Image 0.4.12 uses the existing native `vmar_ml_norm2` to observe confirmed visual revisions and contrast prototype distances. No dependency on Image or changes to M01–M05/meta-control. See [integration contract](docs/IMAGE_INTEROPERABILITY.md).
+
 **Documentation:** English (this file) · [Español](README.es.md).
 **License:** [MIT](LICENSE) — Copyright © 2026 Rubén Alexander More Valencia.
 **Release scope:** source code for C23 + experimental Python consumer; no

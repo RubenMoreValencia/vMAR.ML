@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this research software and its accompanying scientific source when used."
 title: "vMAR.ML: Observational, Evaluative and Meta-Control Research Library in C23 for DSNeuralRNAS"
 type: software
+version: "0.1.0"
 license: MIT
 authors:
   - family-names: "More Valencia"

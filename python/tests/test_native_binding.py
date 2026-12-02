@@ -2,6 +2,10 @@
 
 import math
 import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
@@ -187,6 +191,28 @@ class NativeBindings(unittest.TestCase):
             norms = list(pool.map(lambda x: norm2([x, 4]), range(1, 10)))
         self.assertEqual(len(norms), 9)
         self.assertTrue(all(math.isfinite(x) for x in norms))
+
+    def test_08_versioned_shared_library_and_symlink(self):
+        # Use the real native library, not a mock. Exercise versioned CMake names.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            if sys.platform == "darwin":
+                versioned = root / "libvmar_ml.0.1.0.dylib"
+                alias = root / "libvmar_ml.dylib"
+            elif sys.platform.startswith("linux"):
+                versioned = root / "libvmar_ml.so.0.1.0"
+                alias = root / "libvmar_ml.so"
+            else:
+                self.skipTest("POSIX shared-library naming test")
+            shutil.copyfile(Path(self.library).resolve(strict=True), versioned)
+            alias.symlink_to(versioned.name)
+            native = get_native(versioned)
+            self.assertIs(native, get_native(alias))
+            self.assertAlmostEqual(norm2([3, 4], library_path=alias), 5.0)
+            invalid = root / "libvmar_ml.so.invalid"
+            shutil.copyfile(versioned, invalid)
+            with self.assertRaises(LibraryNotFoundError):
+                get_native(invalid)
 
 
 if __name__ == "__main__":

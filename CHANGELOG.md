@@ -1,5 +1,10 @@
 # Changelog — vMAR.ML (research development)
 
+## 0.1.0 — Image interoperability / Python 0.1.0.dev2
+
+- Records validated use of the existing native norm API by Image 0.4.12. No numerical source, native ABI or C API version change.
+- Python dev2 fixes explicit loading of versioned Linux shared libraries after symlink resolution. Added a real-library regression; the Python public API is unchanged.
+
 These entries document verified research milestones and source integration,
 not a stable binary-ABI or PyPI/CRAN release. The public MIT source repository
 is `RubenMoreValencia/vMAR.ML`.

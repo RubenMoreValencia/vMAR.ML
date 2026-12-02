@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vmar-ml"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "Experimental ctypes consumer for the vMAR.ML C23 observational kernel"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -1,6 +1,6 @@
 # vmar-ml — experimental Python consumer of vMAR.ML C23
 
-**Status: F4.2 development, not PyPI-ready or ABI-stable.**
+**Status: Python 0.1.0.dev2, F4.2 development; not PyPI-ready or ABI-stable.**
 **License: MIT**, see [`LICENSE`](LICENSE) and the repository's root license.
 
 This is a small Python 3.10+ `ctypes` façade over the **actual C23**
@@ -29,7 +29,7 @@ export VMAR_ML_LIBRARY_PATH="$PWD/build/libvmar_ml.dylib"
 ```
 
 On Linux replace the last extension with `.so` (or point to a tested
-CMake-built shared library). The path must name an existing native binary;
+CMake-built shared library). Python dev2 supports numeric versioned Linux `.so` files and their symlinks, as well as macOS `.dylib`. The path must name an existing native binary;
 no search through arbitrary libraries is performed. You can also pass
 `library_path=...` into constructors. With an incompatible/absent native
 library the package fails with a clear exception; it does not silently

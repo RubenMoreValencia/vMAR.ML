@@ -1,5 +1,7 @@
 # vMAR.ML
 
+**Interoperabilidad con Image — 0.1.0.** Image 0.4.12 utiliza `vmar_ml_norm2` para observar revisiones visuales confirmadas y contrastar distancias. No depende de Image ni cambia M01–M05/meta-control. Véase [contrato](docs/IMAGE_INTEROPERABILITY.md).
+
 **Documentación:** [English](README.md) · Español (este archivo).
 **Licencia:** [MIT](LICENSE) — © 2026 Rubén Alexander More Valencia.
 **Alcance:** código fuente C23 y consumidor Python experimental; todavía

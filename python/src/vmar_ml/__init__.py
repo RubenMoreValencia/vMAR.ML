@@ -17,7 +17,7 @@ from .regimes import (Frontier, FrontierConfig, Regime, RegimeConfig,
                       legacy_regime_config)
 from .trace import AttemptView, StateView, Trace
 
-__version__ = "0.1.0.dev1"
+__version__ = "0.1.0.dev2"
 
 __all__ = [
     "ABIMismatchError", "AttemptView", "ClosedResourceError", "COMPARABLE",
